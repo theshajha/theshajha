@@ -16,18 +16,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 16px; }
 .turn { border: 0; background: none; padding: 6px 0; min-height: 32px; font-weight: 700; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; }
 .turn svg { width: 17px; fill: none; stroke: var(--pink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.turn { white-space: nowrap; }
 .turn:hover { color: var(--pink); }
 .back header { display: flex; justify-content: space-between; align-items: center; }
 h2 { font: 700 24px/1.15 var(--hand); }
 .stamps, .marks { list-style: none; padding: 0; display: grid; }
-.stamps { grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.stamps { grid-template-columns: repeat(6, 1fr); gap: 8px 16px; }
 .stamps button, .blank { display: block; width: 100%; border: 0; background: none; padding: 0; text-align: center; font-size: 12.5px; line-height: 1.2; font-weight: 700; color: var(--ink); }
-.stamps .stamp { position: static; width: 100%; height: auto; aspect-ratio: 5 / 6; margin-bottom: 6px; transform: rotate(var(--r)); transition: transform .2s; }
+.stamps .stamp { position: static; width: 100%; height: auto; aspect-ratio: 5 / 4; margin-bottom: 4px; transform: rotate(var(--r)); transition: transform .2s; }
 .stamps button:hover .stamp { transform: rotate(0) translateY(-4px) scale(1.05); }
 .stamps button[aria-current=true] { color: var(--pink); }
 .blank { font-weight: 500; color: var(--soft); }
-.blank i { display: grid; place-items: center; aspect-ratio: 5 / 6; margin-bottom: 6px; border: 1.5px dashed #9aa0b8; font: 400 15px var(--hand); }
-.marks { grid-template-columns: repeat(6, 1fr); gap: 2px 0; margin: 0 -8px; }
+.blank i { display: grid; place-items: center; aspect-ratio: 5 / 4; margin-bottom: 4px; border: 1.5px dashed #9aa0b8; font: 400 15px var(--hand); }
+.marks { grid-template-columns: repeat(8, 1fr); gap: 2px 0; margin: 0 -8px; }
 .marks svg { display: block; width: 100%; transform: rotate(var(--r)) translateY(var(--y)); fill: none; stroke: var(--c); stroke-width: 1.6; opacity: .82; overflow: visible; }
 .marks text { fill: var(--c); stroke: none; text-anchor: middle; font-family: var(--print); font-weight: 700; }
 .card.away { transform: translateY(130%) rotate(5deg); opacity: 0; visibility: hidden; transition: transform .45s ease-in, opacity .4s, visibility 0s .45s; }
@@ -75,11 +76,25 @@ h1 { font: 700 27px/1.15 var(--hand); margin-bottom: 12px; }
 .page .when ~ h1 { display: none; } .page .when { color: var(--soft); font-size: 14.5px; margin-top: -8px; }
 .page blockquote { padding: 16px 20px 2px; margin-bottom: 20px; background: #eceef5; border-radius: 3px; font: 400 18px/1.5 var(--hand); }
 .page .list { list-style: none; padding: 0; } .page .list li { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); } .page .list span { color: var(--soft); font-size: 15.5px; } .page .list :is(a, b) { justify-self: start; align-self: start; }
-.page .quote-card { padding: 22px 0 8px; border-top: 1px solid var(--line); } .page .quote-text { font: 700 22px/1.35 var(--hand); margin-bottom: 10px; } .page .section-note { border-top: 1px solid var(--line); padding-top: 22px; }
+.page .quote-card { padding: 22px 0 8px; border-top: 1px solid var(--line); } .page .quote-text { font: 700 22px/1.35 var(--hand); margin-bottom: 10px; } .page .quote-card .by { margin: -4px 0 10px; font-size: 14.5px; color: var(--soft); } .page .section-note { border-top: 1px solid var(--line); padding-top: 22px; }
+#mine { flex: 1; display: flex; flex-direction: column; } #mine[hidden], [hidden] { display: none !important; }
+#write, #got, #sent-by { cursor: default; }
+#write label { display: block; font-weight: 700; font-size: 13px; color: var(--soft); margin-bottom: 8px; }
+#write :is(input, textarea), #made input { display: block; width: 100%; border: 0; border-bottom: 1.5px solid #9aa0b8; background: none; padding: 3px 0; font: 400 18px/1.4 var(--hand); color: var(--ink); resize: none; border-radius: 0; } #write textarea { background: repeating-linear-gradient(transparent 0 24px, var(--line) 24px 25px) 0 3px; line-height: 25px; border: 0; }
+#write .more { padding-top: 4px; } #write button.turn-like, #meet { border: 0; min-height: 34px; } #made { font-size: 13.5px; font-weight: 700; min-height: 20px; margin-top: 6px; }
+#got p { font: 400 19px/1.45 var(--hand); overflow-wrap: anywhere; white-space: pre-line; } #got .to { font-weight: 700; font-size: 25px; margin-bottom: 8px; } #got-from { margin-top: 14px; }
+#write :is(input, textarea):focus-visible { outline: none; border-color: var(--pink); } #write textarea:focus-visible { box-shadow: -3px 0 0 var(--paper), -5px 0 0 var(--pink); }
+#sent-by p, #no-store { font-size: 14.5px; line-height: 1.4; color: var(--soft); margin-bottom: 10px; }
+.send { align-self: flex-start; border: 0; background: none; padding: 4px 0; font-weight: 700; font-size: 14.5px; text-align: left; text-decoration: underline var(--pink) 1.5px; text-underline-offset: 3px; } .send:hover { color: var(--pink); }
+#count { font: 500 14.5px var(--print); color: var(--soft); margin-left: 8px; }
+.stamps small { display: block; font-weight: 500; font-size: 11.5px; color: var(--soft); }
+.solo { background: var(--paper); border-radius: 3px; box-shadow: 0 3px 12px rgba(12,18,44,.34); display: flex; } .solo .hold { width: 34px; } .solo .hold svg { width: 18px; } .solo .hold .horn { fill: var(--ink); stroke-width: 1; } .solo .hold path { stroke-width: 1.6; } .solo .waves, .solo [aria-pressed=true] .mute { display: none; } .solo [aria-pressed=true] .waves { display: inline; stroke: var(--pink); }
+#painting { touch-action: none; }
 .controls { z-index: 3; position: fixed; right: clamp(16px, 2vw, 28px); bottom: 18px; display: flex; gap: 6px; }
 .control { position: relative; display: flex; background: var(--paper); border-radius: 3px; box-shadow: 0 3px 12px rgba(12,18,44,.34); }
 .pick, .hold { position: relative; min-height: 30px; border: 0; border-radius: 3px; background: none; }
 .pick { padding: 5px 9px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.now i { font-style: normal; }
 .pick:hover, .hold:hover { background: #e6e8f0; }
 .hold { width: 28px; padding: 0; display: grid; place-items: center; } .hold[hidden] { display: none; }
 .hold svg { width: 11px; } .hold path { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; fill: none; } .hold .go { fill: var(--ink); stroke: none; display: none; }
@@ -101,7 +116,7 @@ h1 { font: 700 27px/1.15 var(--hand); margin-bottom: 12px; }
 @media (min-width: 761px) and (min-height: 521px) { h1 { font-size: 31px; } #message { font-size: 19px; } }
 @media (max-width: 760px), (max-height: 520px) {
   .controls { top: max(12px, env(safe-area-inset-top)); bottom: auto; right: 12px; left: 12px; }
-  .controls { justify-content: flex-end; }
+  .controls { justify-content: flex-end; gap: 5px; } .control.timed { flex: 0 1 auto; min-width: 0; } .timed .pick { min-width: 0; } .timed .now { overflow: hidden; text-overflow: ellipsis; } .now i { display: none; } .pick { padding: 5px 8px; }
   .pick, .hold { min-height: 34px; } .pick::after, .hold::after { content: ''; position: absolute; inset: -5px 0; }
   .menu { top: calc(100% + 8px); bottom: auto; }
   .control:first-child .menu { left: 0; right: auto; }
@@ -112,7 +127,7 @@ h1 { font: 700 27px/1.15 var(--hand); margin-bottom: 12px; }
   .front { grid-template-columns: 1fr; align-content: start; position: relative; }
   .back { gap: 10px; } .back header { padding-right: 26px; }
   .stamps { grid-template-columns: repeat(4, 1fr); gap: 8px 14px; padding: 0 6px; } .stamps button, .blank { font-size: 12px; min-height: 44px; }
-  .stamps .stamp, .blank i { aspect-ratio: 1 / 1; margin-bottom: 4px; }
+  .stamps .stamp, .blank i { aspect-ratio: 5 / 4; margin-bottom: 3px; } #count { display: block; margin: 0; }
   .marks { grid-template-columns: repeat(4, 1fr); }
   .letter .turn { min-height: 44px; margin-top: 4px; } .turn { min-height: 44px; }
   .letter { border-right: 0; padding: 0; min-height: 0; }

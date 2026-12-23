@@ -58,7 +58,7 @@ function blur(src, w, h, r) {
 }
 
 window.Painter = class {
-  constructor(canvas) { this.canvas = canvas; this.g = canvas.getContext('2d', { alpha: false }); this.study = null; this.queue = null; this.time = 0; }
+  constructor(canvas) { this.canvas = canvas; this.g = canvas.getContext('2d', { alpha: false }); this.study = null; this.queue = null; this.time = 0; this.other = null; this.healing = []; }
   resize(W, H) {
     const dpr = Math.min(1.5, window.devicePixelRatio || 1), keep = document.createElement('canvas'), first = !this.W;
     if (!first) { keep.width = this.canvas.width; keep.height = this.canvas.height; keep.getContext('2d').drawImage(this.canvas, 0, 0); }
@@ -69,7 +69,7 @@ window.Painter = class {
     this.g.setTransform(dpr, 0, 0, dpr, 0, 0); this.g.lineCap = 'round';
   }
   show(img, place, seconds) {            // a new picture, brushed across the old one
-    this.study = new Study(img, this.W, this.H, place);
+    this.study = new Study(img, this.W, this.H, place); this.other = null; this.healing = [];
     const { W, H, U } = this, list = [], dir = Math.random() < .5 ? 1 : -1;
     LAYERS.forEach((l, n) => {
       const step = l.w * U * l.pack;
@@ -83,6 +83,13 @@ window.Painter = class {
     list.sort((a, b) => a[0] - b[0]);
     this.queue = list; this.done = 0; this.clock = 0; this.seconds = seconds;
     if (!seconds) { for (const s of list) this.stroke(s[1], s[2], LAYERS[s[3]]); this.queue = null; }
+  }
+  lens(img, place) { this.other = new Study(img, this.W, this.H, place); }   // the same place at the other end of the day
+  touch(x, y) {                          // paint that other time wherever the pointer goes; it fades back a little later
+    if (!this.other || this.queue) return;
+    const r = 62 * this.U;
+    for (let n = 0; n < 22; n++) { const a = Math.random() * 6.283, d = Math.sqrt(Math.random()) * r, px = x + Math.cos(a) * d, py = y + Math.sin(a) * d, l = LAYERS[n < 7 ? 1 : n < 16 ? 2 : 3];
+      this.stroke(px, py, l, this.other); this.healing.push([this.time + 4, px, py, l]); }
   }
   get painting() { return !!this.queue; }
   step(dt) {
@@ -98,6 +105,7 @@ window.Painter = class {
       if (this.done >= this.queue.length) this.queue = null;
       return;
     }
+    while (this.healing.length && this.healing[0][0] < this.time && performance.now() < until) { const [, x, y, l] = this.healing.shift(); this.stroke(x, y, LAYERS[1]); this.stroke(x + (Math.random() - .5) * 26 * this.U, y + (Math.random() - .5) * 20 * this.U, LAYERS[2]); this.stroke(x, y, l); }
     for (let i = 0; i < 70; i++) {       // the sky moves, so it needs the brush more often than the land
       const sky = Math.random() < .6, y = sky ? Math.random() * this.study.horizon : Math.random() * this.H, x = Math.random() * this.W;
       const b = this.study.busy[this.study.at(x, y)], fine = b * (.6 + Math.random() * .8);
@@ -109,8 +117,8 @@ window.Painter = class {
     const f = this.study.fixed; if (f && up) up *= 1 - smooth(-90 * this.U, -35 * this.U, -Math.max(f[0] - x, x - f[1]));
     return up ? Math.sin(this.time * .06 + y * .004) * 34 * this.U * up : 0;
   }
-  stroke(x, y, l) {
-    const { g, U, study: s } = this, px = s.px, i = s.at(x + this.drift(x, y), y) * 4, r = px[i], gr = px[i + 1], b = px[i + 2];
+  stroke(x, y, l, s = this.study) {
+    const { g, U } = this, px = s.px, i = s.at(x + this.drift(x, y), y) * 4, r = px[i], gr = px[i + 1], b = px[i + 2];
     const w = l.w * U * (.75 + Math.random() * .5), a = s.angle(x, y) + (Math.random() - .5) * .2, ca = Math.cos(a), sa = Math.sin(a);
     const half = w * l.len * .5 * (.7 + Math.random() * .6), tol = l.w > 30 ? 90 : l.w > 12 ? 58 : 44, hop = Math.max(2, w * .4);
     const reach = d => {                 // how far the brush can go before it would cross into something else

@@ -12,13 +12,13 @@ window.Moving = class {
     this.canvas.width = W * d; this.canvas.height = H * d; this.g.setTransform(d, 0, 0, d, 0, 0); this.x = null; }
   draw(dt, scene) {
     const { g, W, H } = this; this.t += dt; g.clearRect(0, 0, W, H);
-    const { place, weather, night, horizon, study } = scene;
+    const { place, weather, night, rain, snow, horizon, study } = scene;
     if (night && weather === 'clear') this.twinkle(horizon, study.fixed);
     if (!night) this.flock(horizon);
     if (place.boat && place.boat.hideIn !== weather) this.boat(place.boat, study, night);
     if (place.glider) this.glider(dt, night);
     if (place.lanterns && night && weather !== 'clouds') this.lanterns(dt, horizon);
-    if (place.rain && weather === 'clouds') this.rain(dt, night);
+    if (snow) this.snow(dt, night); else if (rain) this.rain(dt, night);
   }
   twinkle(h, fixed) { const { g, W, t } = this; for (const s of this.stars) { if (fixed && s.x * W > fixed[0] - 20 && s.x * W < fixed[1] + 20) continue; const a = .5 + .5 * Math.sin(t * 1.6 + s.p); g.globalAlpha = a * .85; g.fillStyle = '#fff6dc'; g.beginPath(); g.arc(s.x * W, s.y * h * .9, s.s * this.U, 0, TAU); g.fill(); } g.globalAlpha = 1; }
   flock(h) { const { g, W, t, U } = this, span = W + 400, x = (t * 16 * U) % span - 200, y = h * .72 + Math.sin(t * .3) * 14; g.strokeStyle = '#27304a'; g.lineWidth = 1.7 * U; g.lineCap = 'round';
@@ -43,6 +43,7 @@ window.Moving = class {
     g.restore(); }
   rain(dt, night) { const { g, W, H, U } = this; g.strokeStyle = night ? '#a9b9d6' : '#eef3f6'; g.lineCap = 'round';
     for (const d of this.drops) { d.y += dt * (.9 + d.z * .7); d.x -= dt * .05; if (d.y > 1.05) { d.y = -.05; d.x = Math.random() * 1.1; } const l = 20 * d.z * U; g.globalAlpha = .38 * d.z; g.lineWidth = 1.5 * d.z * U; g.beginPath(); g.moveTo(d.x * W, d.y * H); g.lineTo(d.x * W - l * .08, d.y * H + l); g.stroke(); } g.globalAlpha = 1; }
+  snow(dt, night) { const { g, W, H, U, t } = this; g.fillStyle = night ? '#d5def2' : '#ffffff'; for (const d of this.drops) { d.y += dt * (.05 + d.z * .07); if (d.y > 1.03) { d.y = -.03; d.x = Math.random(); } g.globalAlpha = .5 + .45 * d.z; g.beginPath(); g.arc(d.x * W + Math.sin(t * .7 + d.z * 40) * 14 * U, d.y * H, 3 * d.z * U, 0, TAU); g.fill(); } g.globalAlpha = 1; }
   glider(dt, night) {                    // he drifts on his own, and leans towards the pointer
     const { g, W, H, U, t } = this, phone = W < 760;
     let tx = W * (phone ? .6 : .72) + Math.sin(t * .13) * W * .09, ty = H * (phone ? .25 : .34) + Math.sin(t * .21) * H * .045;

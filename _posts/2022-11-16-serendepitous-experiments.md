@@ -7,8 +7,7 @@ description: "Today, I am starting things again from scratch. It is day zero."
 layout: post
 ---
 
-> You can't connect the dots looking forward; you can only connect them looking backwards. So you have to trust that the dots will somehow connect in your future. You have to trust in something: your gut, destiny, life, karma, whatever. This approach has never let me down, and it has made all the difference in my life.
->
+> You can't connect the dots looking forward; you can only connect them looking backwards. So you have to trust that the dots will somehow connect in your future.>
 > — Steve Jobs
 
 When I was 15, fresh into high school, I had my first business idea.
@@ -37,17 +36,13 @@ I started a dev shop building software for fast-growing startups.
 
 In October 2022, I shut it down after running it for over two years. While it was always profitable, I always had to be around to keep it that way.
 
-For some profound (or utterly stupid) reason, I don't want to spend the rest of my life working 8-12 hours a day running a business. I don't think I'd enjoy that very much.
+For some profound (or utterly stupid) reason, I don't want to spend the rest of my life working 8-12 hours a day running a business.
 
-I spent two months on sabbatical. I treated it as a much-needed break to re-evaluate what's important to me and what kind of life I want to build. My conclusion: there are much better ways to achieve my goals than running a large team for a service business.
-
-I've decided to take a path that brings me the most joy: solving problems and building things. Creating a portfolio of profitable software businesses. Something that doesn't require me to be around every waking hour.
+I took a sabbatical to work out what kind of life I want to build. I've decided to take the path that brings me the most joy: solving problems and building things. A portfolio of profitable software businesses that don't require me to be around every waking hour.
 
 Over the next 12-18 months, I'm experimenting with 4-6 ideas. Spending roughly 6-8 weeks to build and ship each one.
 
-Before I kick any of this off, I need a strong playbook to **ideate**, **validate**, **design**, **engineer**, **ship**, and **distribute** a product.
-
-I plan to spend the next four to six weeks building that playbook.
+First, I'll spend four to six weeks building a playbook for taking a product from idea to launch.
 
 Do I know for sure if this will work? **Absolutely not.**
 
@@ -57,4 +52,4 @@ Today, I'm grateful for the courage to experiment. And I intend to keep doing so
 
 ---
 
-**Update (2026):** This post marked a turning point. The reflection that started here eventually became [LifeOS](/lifeos/), a personal operating system for designing life with intention. The playbook I mentioned building? It evolved into something bigger: a framework for staying consistent with what matters across Joy, Money, and Impact. If you're curious where this journey led, check out my [2026 manifesto](/lifeos/2026/).
+**Update (2026):** The playbook became [LifeOS](/lifeos/), the system I now run my life on. If you're curious where this led, read my [2026 manifesto](/lifeos/2026/). I also trimmed this post a little.

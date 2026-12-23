@@ -32,6 +32,7 @@
     <div class="flip">
       <section class="face front" id="front" aria-labelledby="title">
         <div class="letter">
+          <div id="mine">
           <h1 id="title">Hello, I'm Shashank</h1>
           <div id="message">
             <p>I'm building a life that lets me work on anything I enjoy, from anywhere I want.</p>
@@ -39,6 +40,15 @@
           </div>
           <div class="more"><a class="turn-like" href="/about/">More about me</a>
           <button class="turn" id="to-back" type="button"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M2 9c1.500-6 10-7.500 13-2M15.500 2.500V7H11"/></svg>Wander list</button></div>
+          </div>
+          <form id="write" hidden>
+            <label>To <input name="to" maxlength="40" autocomplete="off"></label>
+            <label>Your note <textarea name="text" maxlength="220" rows="5"></textarea></label>
+            <label>From <input name="from" maxlength="40" autocomplete="off"></label>
+            <div class="more"><button class="turn-like" type="submit">Get the link</button><button class="turn" id="not-now" type="button">Not now</button></div>
+            <p id="made" role="status"></p>
+          </form>
+          <div id="got" hidden><p class="to" id="got-to"></p><p id="got-text"></p><p id="got-from"></p></div>
         </div>
         <div class="side">
           <div class="franking" aria-hidden="true">
@@ -46,7 +56,10 @@
             <div class="stamp"><img id="stamp" alt=""></div>
           </div>
           <p class="note" id="note"></p>
-          <ul class="address">
+          <button class="send" id="send" type="button">Send this postcard to a friend</button>
+          <p id="no-store" hidden>Your note travels inside the link. Nothing is saved on this site.</p>
+          <div id="sent-by" hidden><p>Written by a visitor to this site and sent to you.</p><button class="turn-like" id="meet" type="button">Meet Shashank</button></div>
+          <ul class="address" id="address">
             <li>I build <a href="https://dxbstart.com">DXB Start</a>, <a href="https://lurk.watch">Lurk</a> and <a href="https://tozo.app">Tozo</a></li>
             <li>I wrote <a class="marked" href="/serendipitous-experiments/">Serendipitous Experiments</a></li>
             <li>I'm on <a href="https://twitter.com/theshajha">X</a>, <a href="https://github.com/theshajha">GitHub</a> and <a href="https://linkedin.com/in/theshajha">LinkedIn</a></li>
@@ -55,7 +68,7 @@
         </div>
       </section>
       <section class="face back" id="back" aria-labelledby="been" inert>
-        <header><h2 id="been">Wander list</h2><button class="turn" id="to-front" type="button"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M2 9c1.500-6 10-7.500 13-2M15.500 2.500V7H11"/></svg>Turn back</button></header>
+        <header><h2 id="been">Wander list <span id="count"></span></h2><button class="turn" id="to-front" type="button"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M2 9c1.500-6 10-7.500 13-2M15.500 2.500V7H11"/></svg>Turn back</button></header>
         <ul class="stamps" id="stamps"></ul>
         <ul class="marks" id="marks"></ul>
       </section>
@@ -79,12 +92,16 @@
   <div class="control timed" data-kind="place"></div>
   <div class="control" data-kind="weather"></div>
   <div class="control" data-kind="light"></div>
+  <div class="solo"><button class="hold" id="hear" type="button" aria-pressed="false" aria-label="Turn sound on" title="Turn sound on"><svg viewBox="0 0 16 14" aria-hidden="true"><path class="horn" d="M1.500 5v4h2.500L7.500 12V2L4 5z"/><path class="waves" d="M10 4.500c1.300 1.500 1.300 3.500 0 5M12.300 2.500c2.500 2.700 2.500 6.300 0 9"/><path class="mute" d="M10.500 5l4 4M14.500 5l-4 4"/></svg></button></div>
 </nav>
-<p class="credit">Inspired by <a href="https://ronacher.eu/">Armin Ronacher</a></p>
+<p class="credit">Inspired by <a href="https://ronacher.eu/">Armin Ronacher</a>. Weather by <a href="https://open-meteo.com/">Open-Meteo</a></p>
 <script src="/postcard/places.js?v={{ site.time | date: "%s" }}"></script>
+<script src="/postcard/sky.js?v={{ site.time | date: "%s" }}"></script>
+<script src="/postcard/sound.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/postcard/painter.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/postcard/moving.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/postcard/main.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/postcard/letter.js?v={{ site.time | date: "%s" }}"></script>
+<script src="/postcard/send.js?v={{ site.time | date: "%s" }}"></script>
 </body>
 </html>

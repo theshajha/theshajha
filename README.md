@@ -1,29 +1,22 @@
-## Hey, I'm Shashank 👋
+## Hey, I'm Shashank
 
-Full-stack engineer and builder. I ship products fast and focus on what matters.
+I design, code and market the products I build.
 
-Currently based in Dubai, building in public and exploring what's possible with modern AI tools like Claude Code.
+## What I'm building
 
-## What I'm Building
-
-**[187 Studio](https://187.studio)** - AI-first engineering agency. Five senior engineers paired with AI, shipping software at startup speed for 30+ fast-growing companies.
-
-**[Rework](https://rwhq.io)** - Agent-first talent platform. Two-sided hiring marketplace connecting elite tech talent with fast-growing companies, built around speed, signal, and decision quality.
-
-**[Lurk](https://lurk.watch)** - Domain tracking for founders. Look up any domain, get an availability score, and get alerts when domains you want become available.
+- **[DXB Start](https://dxbstart.com)**: Dubai startup news, funding, company profiles and jobs
+- **[Lurk](https://lurk.watch)**: see how close any domain is to being yours, and get an email the minute it's free
+- **[Tozo](https://tozo.app)**: a small painted Chiang Mai with 1,000 plots. Opens 1 February 2027
+- **[187 Studio](https://187.studio)**: an AI agency that takes slow replies, missed follow ups and busywork off your plate
 
 ## Background
 
-10+ years building products across startups. Previously at [Swiggy](https://swiggy.com), [TrueBeacon](https://truebeacon.com) (by Zerodha), [MPL](https://mpl.live), [Fyle](https://fylehq.com) & Belong.
+10+ years building products across startups. Previously at [Swiggy](https://swiggy.com), [TrueBeacon](https://truebeacon.com) (by Zerodha), [MPL](https://mpl.live), [Fyle](https://fylehq.com) and Belong.
 
-Started my first startup in college, ran a dev shop for 3+ years shipping 16 products, led teams of 6-8 engineers.
-
-## Stack
-
-TypeScript, React, Next.js, Python, Node.js, Postgres, AWS, Vercel
+I started my first startup in college. Later I ran a dev shop that shipped 16 products with a team of 6 to 8 engineers.
 
 ## More
 
-- 🌐 [theshajha.com](https://theshajha.com) - Personal site
-- 🐦 [@theshajha](https://twitter.com/theshajha) - Twitter
-- 📧 <theshajha@gmail.com>
+- [theshajha.com](https://theshajha.com)
+- [X](https://twitter.com/theshajha)
+- <theshajha@gmail.com>
