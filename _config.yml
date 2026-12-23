@@ -158,6 +158,9 @@ footer-hover-col: "#0085A1"
 #google_analytics: "UA-XXXXXXXX-X"
 
 # PostHog, used by postcard/count.js. The project key (phc_...) is public by design. Empty = nothing is counted.
+# The letter service in /letterbox. turnstile_key is Cloudflare's bot check (public by design); empty = no check.
+letters_url: "https://letters.theshajha.com"
+turnstile_key: ""
 posthog_key: "phc_Db7UXrg2CEiDwGLamYR8iaF59JAEUsVdCTvKitbLPZsN"
 posthog_host: "https://us.i.posthog.com"
 
@@ -215,6 +218,7 @@ exclude:
   - screenshot.png
   - docs/
   - redesign/
+  - letterbox/
 
 plugins:
   - jekyll-paginate

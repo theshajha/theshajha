@@ -1,0 +1,14 @@
+{
+  // The letters visitors write on theshajha.com. Secrets are set with "wrangler secret put": TYPESAFE_API_KEY, TURNSTILE_SECRET, MAIL_TO.
+  "name": "theshajha-letters",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "letters.theshajha.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "theshajha-letters", "database_id": "c83201f1-9f24-44cd-9abc-29a5c6b1e804", "preview_database_id": "local-only-until-created" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1871", "simple": { "limit": 5, "period": 60 } }],
+  "send_email": [{ "name": "MAIL" }],
+  "vars": { "SITE": "https://theshajha.com", "MAIL_FROM": "letters@theshajha.com" }
+}

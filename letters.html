@@ -1,0 +1,19 @@
+---
+layout: letter
+title: "Write me a letter"
+tab: "letters"
+permalink: "/letters/"
+description: "Leave Shashank a letter. It goes straight to him."
+---
+<h1>Write me a letter</h1>
+<p>Tell me a story, tell me where to go next, or just say hi. It comes straight to me, and I read every one.</p>
+<form id="write" data-to="{{ site.letters_url }}" data-robot="{{ site.turnstile_key }}" novalidate>
+<label>Dear Shashank, <textarea name="text" maxlength="1500" rows="6"></textarea></label>
+<label>From <input name="name" maxlength="40" autocomplete="name"></label>
+<label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="may"><input type="checkbox" name="show"> You can show this letter on your site</label>
+<div id="robot"></div>
+<button class="turn-like" type="submit">Send the letter</button>
+<p id="said" role="status"></p>
+</form>
+<div id="letters" hidden><h2>Letters I've been sent</h2></div>

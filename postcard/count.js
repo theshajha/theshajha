@@ -1,5 +1,5 @@
 // Counts visits and a few actions, and sends them to PostHog. No cookies, nothing kept on the device, no library.
-// The id below is random and lives only as long as this page is open. The address is sent without its # part, because that is where a postcard's note is.
+// The id below is random and lives only as long as this page is open. What people write in a letter is never sent here, and neither is anything after the # in the address.
 // Nothing is sent without a key (posthog_key in _config.yml), from a local copy, from automated browsers, or when the visitor's browser says not to track.
 // To leave your own device out: open theshajha.com/?skip-me once.
 (() => {
