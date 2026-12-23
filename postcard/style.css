@@ -149,3 +149,4 @@ h1 { font: 700 27px/1.15 var(--hand); margin-bottom: 12px; }
 }
 @media (max-width: 760px) and (max-height: 700px), (max-height: 520px) { .face { overflow-y: auto; } .close { right: 6px; top: 6px; } .franking { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; } }
+@media (max-width: 380px) { .credit { font-size: 11px; letter-spacing: -.1px; white-space: nowrap; } }

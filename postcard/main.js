@@ -43,6 +43,7 @@ function choose(kind, value, auto) {
   if (kind === 'place') spent = 0;
   if (state[kind] === value) return;
   state[kind] = value; label();
+  if (!auto) count(kind === 'light' ? 'time_picked' : kind + '_picked', { picked: value });
   if (!auto) try { localStorage.setItem('postcard-2', JSON.stringify(state)); } catch (e) { /* private mode */ }
   if (kind === 'place') write(false);
   if (file() !== shown) paint(kind === 'place' ? 4.5 : 3.2);
@@ -86,7 +87,7 @@ document.addEventListener('pointerdown', e => { if (open && !open.contains(e.tar
 // ---------- card ----------
 const card = $('card');
 function turn(back, focus = true) { card.classList.toggle('turned', back); $('front').inert = back; $('back').inert = !back; if (focus) $(back ? 'to-front' : 'to-back').focus({ preventScroll: true }); }
-card.addEventListener('click', e => { const act = e.target.closest('a, button, form'); if (act ? /^to-(back|front)$/.test(act.id) : String(getSelection()) === '') turn(!card.classList.contains('turned'), e.detail === 0); });   // keep keyboard users' place; a mouse click needs no focus ring
+card.addEventListener('click', e => { const act = e.target.closest('a, button, form'); if (act ? /^to-(back|front)$/.test(act.id) : String(getSelection()) === '') { count('card_flipped', {}, true); turn(!card.classList.contains('turned'), e.detail === 0); } });   // keep keyboard users' place; a mouse click needs no focus ring
 
 // ---------- the back: painted places are stamps, the rest are postmarks, the wishes are empty frames ----------
 const li = (ul, html, vars) => { const e = document.createElement('li'); e.innerHTML = html; for (const v in vars) e.style.setProperty(v, vars[v]); $(ul).append(e); return e; };
@@ -107,7 +108,7 @@ const pic = $('painting');
 let brush = null;
 function sweep(e) {                                             // the pointer is a brush: it paints night over day, or day over night, and the picture slowly takes it back
   if (still || !scene) return;
-  if (!lens) { const mine = lens = scene; load('/postcard/web/' + mine.place.id + '-clear-' + (mine.night ? 'day' : 'night') + '.webp').then(i => { if (lens === mine && scene === mine) painter.lens(i, mine.place); }).catch(() => {}); }
+  if (!lens) { count('painting_brushed', {}, true); const mine = lens = scene; load('/postcard/web/' + mine.place.id + '-clear-' + (mine.night ? 'day' : 'night') + '.webp').then(i => { if (lens === mine && scene === mine) painter.lens(i, mine.place); }).catch(() => {}); }
   const to = { x: e.clientX, y: e.clientY }, far = brush ? Math.hypot(to.x - brush.x, to.y - brush.y) : 0, gap = 20 * painter.U;
   if (brush && far < gap) return;
   const n = brush && far < 400 ? Math.min(12, Math.ceil(far / gap)) : 1; for (let i = 1; i <= n; i++) painter.touch(brush && n > 1 ? brush.x + (to.x - brush.x) * i / n : to.x, brush && n > 1 ? brush.y + (to.y - brush.y) * i / n : to.y);
@@ -125,7 +126,7 @@ const refresh = () => { label(); stamps(); if (shown && file() !== shown) paint(
 setInterval(() => Sky.load().catch(() => {}).then(refresh), 60000);
 
 const hear = $('hear');
-hear.onclick = async () => { const on = !Sound.on; hear.setAttribute('aria-pressed', String(on)); try { await Sound.set(on); hear.title = on ? 'Turn sound off' : 'Turn sound on'; } catch (e) { console.error(e); Sound.set(false); hear.setAttribute('aria-pressed', 'false'); hear.title = 'The sound did not load. Try again.'; } hear.setAttribute('aria-label', hear.title); };
+hear.onclick = async () => { const on = !Sound.on; hear.setAttribute('aria-pressed', String(on)); try { await Sound.set(on); count(on ? 'sound_on' : 'sound_off', { place: state.place }); hear.title = on ? 'Turn sound off' : 'Turn sound on'; } catch (e) { console.error(e); Sound.set(false); hear.setAttribute('aria-pressed', 'false'); hear.title = 'The sound did not load. Try again.'; } hear.setAttribute('aria-label', hear.title); };
 
 let last = performance.now(), idle = 0;
 function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now;

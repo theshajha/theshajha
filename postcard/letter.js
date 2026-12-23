@@ -14,12 +14,13 @@ let from = null, asked = 0, home = 'Shashank Jha';
 function lift(open) { sheet.hidden = !open; card.classList.toggle('under', open); card.inert = open; $('card-open').classList.toggle('under', open); }
 async function show(path, top) {
   const turn = ++asked;
-  if (path === '/') { lift(false); document.title = home; const back = from && from.isConnected ? from : card.querySelector('.turn-like'); if (!card.classList.contains('away')) back.focus({ preventScroll: true }); from = null; return; }
+  if (path === '/') { lift(false); document.title = home; count('$pageview', { title: home }); const back = from && from.isConnected ? from : card.querySelector('.turn-like'); if (!card.classList.contains('away')) back.focus({ preventScroll: true }); from = null; return; }
   let p; try { p = await read(path); } catch (e) { location.assign(path); return; }      // anything that is not part of the letter opens as usual
   if (turn !== asked) return;
   if (sheet.hidden) from = document.activeElement;
   page.innerHTML = p.html; page.dataset.tab = p.tab; document.title = p.title;
   sheet.querySelectorAll('nav a').forEach(a => { if (a.pathname === '/' + p.tab + '/') a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  count('$pageview', { title: p.title });
   lift(true); page.scrollTop = top || 0; page.focus({ preventScroll: true });
 }
 async function go(path) {

@@ -94,7 +94,8 @@
   <div class="control" data-kind="light"></div>
   <div class="solo"><button class="hold" id="hear" type="button" aria-pressed="false" aria-label="Turn sound on" title="Turn sound on"><svg viewBox="0 0 16 14" aria-hidden="true"><path class="horn" d="M1.500 5v4h2.500L7.500 12V2L4 5z"/><path class="waves" d="M10 4.500c1.300 1.500 1.300 3.500 0 5M12.300 2.500c2.500 2.700 2.500 6.300 0 9"/><path class="mute" d="M10.500 5l4 4M14.500 5l-4 4"/></svg></button></div>
 </nav>
-<p class="credit">Inspired by <a href="https://ronacher.eu/">Armin Ronacher</a>. Weather by <a href="https://open-meteo.com/">Open-Meteo</a></p>
+<p class="credit">Inspired by <a href="https://ronacher.eu/">Armin Ronacher</a>. Weather by <a href="https://open-meteo.com/">Open-Meteo</a>. <a href="/privacy.html">Privacy</a></p>
+<script src="/postcard/count.js?v={{ site.time | date: "%s" }}" data-key="{{ site.posthog_key }}" data-host="{{ site.posthog_host }}"></script>
 <script src="/postcard/places.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/postcard/sky.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/postcard/sound.js?v={{ site.time | date: "%s" }}"></script>

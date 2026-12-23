@@ -157,6 +157,10 @@ footer-hover-col: "#0085A1"
 # you should switch to using the `gtag` field above instead.
 #google_analytics: "UA-XXXXXXXX-X"
 
+# PostHog, used by postcard/count.js. The project key (phc_...) is public by design. Empty = nothing is counted.
+posthog_key: "phc_Db7UXrg2CEiDwGLamYR8iaF59JAEUsVdCTvKitbLPZsN"
+posthog_host: "https://us.i.posthog.com"
+
 ################
 # --- Misc --- #
 ################
