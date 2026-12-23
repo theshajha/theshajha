@@ -1,39 +1,39 @@
-// The long letter: one sheet of the same paper over the painting. Each page has its own address (#about, #work, …), so Back and links work.
+// The long letter: one sheet of the same paper over the painting. Every page of it is a real page of the site (_layouts/letter.html);
+// moving between them swaps only the sheet, so the painting carries on.
 (() => {
 'use strict';
 const $ = id => document.getElementById(id), sheet = $('sheet'), page = $('page'), card = $('card');
-const PAGES = { about: 'about', work: 'work', writing: 'writing', books: 'books', 'serendipitous-experiments': 'writing', 'i-turned-28-today': 'writing', quotes: 'writing' };   // page: the tab it sits under
-// Tabs are written in index.html. Posts and quotes come from their own pages on this site, so there is one copy of each.
-const POSTS = { 'serendipitous-experiments': '/serendipitous-experiments/', 'i-turned-28-today': '/i-turned-28-today/', quotes: '/quotes.html' };
-const post = page.querySelector('[data-page=post]'), got = new Map(), title = document.title;
-const read = url => { if (!got.has(url)) got.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(r.status + ' for ' + url); return r.text(); }).then(text => {
-  const doc = new DOMParser().parseFromString(text, 'text/html'), out = document.createDocumentFragment(), h = document.createElement('h2'), when = doc.querySelector('.post-meta');
-  h.textContent = doc.querySelector('h1').textContent.trim(); out.append(h);
-  if (when) { const p = document.createElement('p'); p.className = 'when'; p.textContent = when.textContent.trim().replace(/\s+/g, ' '); out.append(p); }
-  const body = doc.querySelectorAll('.post-content, body > .intro, .quote-card, .section-note');
-  if (!body.length) throw new Error('Nothing to show from ' + url);
-  body.forEach(n => out.append(n));
-  out.querySelectorAll('script, style').forEach(n => n.remove());
-  out.querySelectorAll('a[href]').forEach(a => { a.href = new URL(a.getAttribute('href'), new URL(url, location.origin)).href; });   // links on that page are written from its own address
-  return out;
-}).catch(e => { got.delete(url); throw e; })); return got.get(url); };
-let from = null, now = null;
-async function show() {
-  const id = location.hash.slice(1), known = Object.hasOwn(PAGES, id);
-  if (!known) { if (now) close(); return; }
-  if (!now) { from = document.activeElement; card.classList.add('under'); card.inert = true; $('card-open').classList.add('under'); sheet.hidden = false; }
-  now = id;
-  sheet.querySelectorAll('nav a').forEach(a => { const here = a.hash.slice(1); if (here === PAGES[id]) a.setAttribute('aria-current', here === id ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
-  if (POSTS[id]) { try { const copy = (await read(POSTS[id])).cloneNode(true); if (now !== id) return; post.replaceChildren(copy); } catch (e) { console.error(e); if (now !== id) return; post.innerHTML = '<h2>This page did not load</h2><p>You can <a href="' + POSTS[id] + '">open it on its own page</a>.</p>'; } }
-  const part = POSTS[id] ? post : page.querySelector('[data-page=' + id + ']');
-  [...page.children].forEach(n => { n.hidden = n !== part; });
-  page.scrollTop = 0; document.title = part.querySelector('h2').textContent + ' · ' + title;
-  page.focus({ preventScroll: true });
+const OLD = { about: '/about/', work: '/work/', writing: '/writing/', books: '/books/', 'serendipitous-experiments': '/serendipitous-experiments/', 'i-turned-28-today': '/i-turned-28-today/', quotes: '/quotes.html' };   // the first version used #about and so on
+const got = new Map();
+const read = path => { if (!got.has(path)) got.set(path, fetch(path).then(r => { if (!r.ok) throw new Error(r.status + ' for ' + path); return r.text(); }).then(text => {
+  const doc = new DOMParser().parseFromString(text, 'text/html'), body = doc.getElementById('page');
+  if (!body) throw new Error('Not a letter page: ' + path);
+  return { title: doc.title, tab: body.dataset.tab, html: body.innerHTML };
+}).catch(e => { got.delete(path); throw e; })); return got.get(path); };
+let from = null, asked = 0, home = 'Shashank Jha';
+function lift(open) { sheet.hidden = !open; card.classList.toggle('under', open); card.inert = open; $('card-open').classList.toggle('under', open); }
+async function show(path, top) {
+  const turn = ++asked;
+  if (path === '/') { lift(false); document.title = home; const back = from && from.isConnected ? from : card.querySelector('.turn-like'); if (!card.classList.contains('away')) back.focus({ preventScroll: true }); from = null; return; }
+  let p; try { p = await read(path); } catch (e) { location.assign(path); return; }      // anything that is not part of the letter opens as usual
+  if (turn !== asked) return;
+  if (sheet.hidden) from = document.activeElement;
+  page.innerHTML = p.html; page.dataset.tab = p.tab; document.title = p.title;
+  sheet.querySelectorAll('nav a').forEach(a => { if (a.pathname === '/' + p.tab + '/') a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  lift(true); page.scrollTop = top || 0; page.focus({ preventScroll: true });
 }
-function close() { now = null; sheet.hidden = true; card.classList.remove('under'); card.inert = false; $('card-open').classList.remove('under'); document.title = title; if (from && from.isConnected) from.focus({ preventScroll: true }); from = null; }
-const leave = () => { history.pushState(null, '', location.pathname + location.search); show(); };
-$('sheet-close').onclick = leave;
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && now && !e.defaultPrevented) leave(); });
-addEventListener('hashchange', show); addEventListener('popstate', show);
-show();
+async function go(path) {
+  if (path !== '/') { try { await read(path); } catch (e) { location.assign(path); return; } }
+  history.replaceState({ top: page.scrollTop }, ''); history.pushState(null, '', path); show(path);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.origin !== location.origin || /^\/(memes|postcard|assets)\//.test(a.pathname)) return;
+  e.preventDefault(); if (a.pathname !== location.pathname) go(a.pathname);
+});
+$('sheet-close').onclick = () => go('/');
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden && !e.defaultPrevented) go('/'); });
+addEventListener('popstate', e => show(location.pathname, e.state && e.state.top));
+const old = location.pathname === '/' && OLD[location.hash.slice(1)];
+if (old) { history.replaceState(null, '', old); show(old); }
 })();

@@ -67,10 +67,12 @@ h1 { font: 700 27px/1.15 var(--hand); margin-bottom: 12px; }
 .sheet nav a:hover { color: var(--ink); } .sheet nav a[aria-current] { color: var(--ink); border-color: var(--pink); }
 .sheet .close { position: static; margin-bottom: 8px; }
 .page { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; padding: 28px 34px 40px; font-size: 17px; line-height: 1.6; font-weight: 500; outline: none; }
-.page h2 { font-size: 31px; margin-bottom: 14px; } .page h3, .page h4 { font: 700 22px/1.25 var(--hand); margin: 30px 0 8px; } .page h4 { font-size: 19px; margin-top: 22px; }
+.page h1 { font-size: 31px; margin-bottom: 14px; padding: 0; min-height: 0; } .page h2 { font: 700 23px/1.25 var(--hand); margin: 32px 0 8px; } .page h3, .page h4 { font: 700 20px/1.3 var(--hand); margin: 24px 0 6px; } .page h4 { font-size: 18px; }
+.page small { font: 700 13px/1 var(--print); color: var(--soft); margin-left: 8px; } .page .goal { padding: 10px 14px; background: #eceef5; border-radius: 3px; } .page .goal b { margin-right: 6px; }
+.page .up { margin-bottom: 4px; font-size: 14.5px; } .page .rules { list-style: none; padding: 0 !important; } .page .rules li { padding: 12px 0; border-top: 1px solid var(--line); }
 .page p, .page ul, .page ol { margin-bottom: 15px; } .page :is(ul, ol):not(.list) { padding-left: 22px; } .page hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 .page a { color: var(--ink); font-weight: 700; text-decoration-color: var(--pink); text-decoration-thickness: 1.5px; text-underline-offset: 3px; } .page a:hover { color: var(--pink); }
-.page .when { color: var(--soft); font-size: 14.5px; margin-top: -8px; }
+.page .when ~ h1 { display: none; } .page .when { color: var(--soft); font-size: 14.5px; margin-top: -8px; }
 .page blockquote { padding: 16px 20px 2px; margin-bottom: 20px; background: #eceef5; border-radius: 3px; font: 400 18px/1.5 var(--hand); }
 .page .list { list-style: none; padding: 0; } .page .list li { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); } .page .list span { color: var(--soft); font-size: 15.5px; } .page .list :is(a, b) { justify-self: start; align-self: start; }
 .page .quote-card { padding: 22px 0 8px; border-top: 1px solid var(--line); } .page .quote-text { font: 700 22px/1.35 var(--hand); margin-bottom: 10px; } .page .section-note { border-top: 1px solid var(--line); padding-top: 22px; }
@@ -125,8 +127,8 @@ h1 { font: 700 27px/1.15 var(--hand); margin-bottom: 12px; }
   .close { right: -7px; top: -12px; width: 36px; height: 36px; }
   .more { padding-top: 6px; } .turn-like { padding: 9px 12px; }
   .sheet { left: 10px; right: 10px; width: auto; top: calc(max(12px, env(safe-area-inset-top)) + 46px); bottom: 34px; }
-  .sheet header { padding: 8px 8px 0 18px; } .sheet nav { gap: 18px; } .sheet nav a { padding: 11px 0 12px; }
-  .page { padding: 20px 18px 30px; font-size: 16px; } .page h2 { font-size: 26px; } .page .list li { grid-template-columns: 1fr; }
+  .sheet header { padding: 8px 8px 0 18px; } .sheet nav { gap: clamp(11px, 3.6vw, 18px); } .sheet nav a { padding: 11px 0 12px; font-size: 14px; }
+  .page { padding: 20px 18px 30px; font-size: 16px; } .page h1 { font-size: 26px; } .page .list li { grid-template-columns: 1fr; }
   .reopen { left: 14px; bottom: 44px; min-height: 44px; }
   .credit { left: 16px; bottom: 12px; }
 }

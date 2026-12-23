@@ -45,7 +45,7 @@ function choose(kind, value, auto) {
 }
 
 // ---------- the picture changes by itself; the border of the place switcher is the clock ----------
-const EVERY = 30;                                               // seconds on each place
+const EVERY = 15;                                               // seconds on each place
 let spent = 0, paused = still; try { paused = still || localStorage.getItem('postcard-paused') === '1'; } catch (e) { /* private mode */ }
 const file2 = id => file().replace(state.place, id);
 const following = () => PLACES[(PLACES.indexOf(place()) + 1) % PLACES.length].id;

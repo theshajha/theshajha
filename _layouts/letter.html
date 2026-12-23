@@ -1,0 +1,90 @@
+{% assign tab = page.tab | default: layout.tab %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if page.home %}Shashank Jha{% else %}{{ page.title | escape }} · Shashank Jha{% endif %}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta name="author" content="Shashank Jha">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{% if page.home %}Hello, I'm Shashank{% else %}{{ page.title | escape }}{% endif %}">
+<meta property="og:description" content="{% if page.home %}I'm building a life that lets me work on anything I enjoy, from anywhere I want.{% else %}{{ page.description | escape }}{% endif %}">
+<meta property="og:image" content="https://theshajha.com/postcard/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Karla:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 15a14 12 0 0 1 28 0z' fill='%23de1678'/%3E%3Cpath d='M4 15l12 14 12-14' fill='none' stroke='%231c2547' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="/postcard/style.css?v={{ site.time | date: "%s" }}">
+<noscript><style>body { overflow: auto; } .card, .sheet { position: static; margin: 20px auto; width: auto; max-width: 1200px; transform: none; animation: none; } .controls, .turn, .franking, .close, .back { display: none; } .credit { position: static; padding: 0 20px 20px; }</style></noscript>
+</head>
+<body>
+<canvas id="painting" aria-hidden="true"></canvas>
+<canvas id="moving" aria-hidden="true"></canvas>
+<main>
+  <article class="card{% unless page.home %} under{% endunless %}" id="card" aria-label="Postcard"{% unless page.home %} inert{% endunless %}>
+    <div class="flip">
+      <section class="face front" id="front" aria-labelledby="title">
+        <div class="letter">
+          <h1 id="title">Hello, I'm Shashank</h1>
+          <div id="message">
+            <p>I'm building a life that lets me work on anything I enjoy, from anywhere I want.</p>
+            <p>When I'm not building, I'm planning random trips with friends, exploring new cities, or deep in conversation with someone I just met.</p>
+          </div>
+          <div class="more"><a class="turn-like" href="/about/">More about me</a>
+          <button class="turn" id="to-back" type="button"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M2 9c1.500-6 10-7.500 13-2M15.500 2.500V7H11"/></svg>Wander list</button></div>
+        </div>
+        <div class="side">
+          <div class="franking" aria-hidden="true">
+            <svg class="postmark" viewBox="0 0 150 80"><circle cx="38" cy="40" r="33"/><circle cx="38" cy="40" r="28.500"/><path d="M74 22q9-6 18 0t18 0 18 0 18 0M74 34q9-6 18 0t18 0 18 0 18 0M74 46q9-6 18 0t18 0 18 0 18 0M74 58q9-6 18 0t18 0 18 0 18 0"/><text x="38" y="38" id="mark-a"></text><text x="38" y="49" id="mark-b"></text></svg>
+            <div class="stamp"><img id="stamp" alt=""></div>
+          </div>
+          <p class="note" id="note"></p>
+          <ul class="address">
+            <li>I build <a href="https://dxbstart.com">DXB Start</a>, <a href="https://lurk.watch">Lurk</a> and <a href="https://tozo.app">Tozo</a></li>
+            <li>I wrote <a class="marked" href="/serendipitous-experiments/">Serendipitous Experiments</a></li>
+            <li>I'm on <a href="https://twitter.com/theshajha">X</a>, <a href="https://github.com/theshajha">GitHub</a> and <a href="https://linkedin.com/in/theshajha">LinkedIn</a></li>
+            <li>I reply to every email. <a href="mailto:theshajha+website@gmail.com">Say hello</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="face back" id="back" aria-labelledby="been" inert>
+        <header><h2 id="been">Wander list</h2><button class="turn" id="to-front" type="button"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M2 9c1.500-6 10-7.500 13-2M15.500 2.500V7H11"/></svg>Turn back</button></header>
+        <ul class="stamps" id="stamps"></ul>
+        <ul class="marks" id="marks"></ul>
+      </section>
+    </div>
+    <button class="close" id="card-close" type="button" aria-label="Put the postcard away"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg></button>
+  </article>
+  <section class="sheet" id="sheet" role="dialog" aria-label="Letter from Shashank"{% if page.home %} hidden{% endif %}>
+    <header>
+      <nav aria-label="Letter">
+        {% assign tabs = "About,Work,LifeOS,Writing,Books" | split: "," %}{% for t in tabs %}{% assign slug = t | downcase %}<a href="/{{ slug }}/"{% if tab == slug %} aria-current="true"{% endif %}>{{ t }}</a>{% endfor %}
+      </nav>
+      <button class="close" id="sheet-close" type="button" aria-label="Close the letter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg></button>
+    </header>
+    <div class="page" id="page" tabindex="-1" data-tab="{{ tab }}">
+{{ content }}
+    </div>
+  </section>
+  <button class="reopen" id="card-open" type="button" hidden>Read the postcard</button>
+</main>
+<nav class="controls" aria-label="Change the picture">
+  <div class="control timed" data-kind="place"></div>
+  <div class="control" data-kind="weather"></div>
+  <div class="control" data-kind="light"></div>
+</nav>
+<p class="credit">Inspired by <a href="https://ronacher.eu/">Armin Ronacher</a></p>
+<script src="/postcard/places.js?v={{ site.time | date: "%s" }}"></script>
+<script src="/postcard/painter.js?v={{ site.time | date: "%s" }}"></script>
+<script src="/postcard/moving.js?v={{ site.time | date: "%s" }}"></script>
+<script src="/postcard/main.js?v={{ site.time | date: "%s" }}"></script>
+<script src="/postcard/letter.js?v={{ site.time | date: "%s" }}"></script>
+</body>
+</html>
