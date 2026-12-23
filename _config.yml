@@ -220,6 +220,7 @@ exclude:
   - README.md
   - screenshot.png
   - docs/
+  - redesign/
 
 plugins:
   - jekyll-paginate
